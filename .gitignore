@@ -17,6 +17,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Local tester notes are retained outside repository history.
+/Zaria_Playtest_Feedback_Breakdown.txt
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

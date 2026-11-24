@@ -5,6 +5,7 @@ import {
   MessageSquare,
   RotateCcw,
   ShieldCheck,
+  UsersRound,
   UserRound,
 } from "lucide-react";
 
@@ -15,6 +16,7 @@ export default function SettingsScreen({
   activeTrack,
   completedCount,
   goToHome,
+  goToTeam,
   levelCount,
   resetProgress,
   totalXp,
@@ -160,6 +162,15 @@ export default function SettingsScreen({
           </div>
 
           <div className="mt-6 space-y-3">
+            <button
+              type="button"
+              onClick={goToTeam}
+              className="app-button app-button-primary"
+            >
+              <UsersRound size={20} aria-hidden="true" />
+              <span>Meet the Team</span>
+            </button>
+
             <a
               href={feedbackUrl}
               target="_blank"

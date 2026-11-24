@@ -11,6 +11,7 @@ import ResultsScreen from "./screens/ResultsScreen";
 import ReviewScreen from "./screens/ReviewScreen";
 import ReviewHubScreen from "./screens/ReviewHubScreen";
 import SettingsScreen from "./screens/SettingsScreen";
+import TeamScreen from "./screens/TeamScreen";
 import PracticeScreen from "./screens/PracticeScreen";
 import { pathThemes } from "./data/pathThemes";
 import "./pathThemes.css";
@@ -144,6 +145,10 @@ export default function App({ initialProgress, persistProgress = saveProgress })
 
   const goToSettings = () => {
     setScreen("settings");
+  };
+
+  const goToTeam = () => {
+    setScreen("team");
   };
 
   const goToReviewHub = (returnScreen = "home") => {
@@ -371,6 +376,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
             goToHome={goToHome}
             goToLevels={goToLevels}
             goToSettings={goToSettings}
+            goToTeam={goToTeam}
             hasStarted={completedCount > 0 || totalXp > 0}
           />
         )}
@@ -389,6 +395,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
             levelCount={activeLevels.length}
             followDashboardGuidance={followDashboardGuidance}
             goToSettings={goToSettings}
+            goToTeam={goToTeam}
             goToReviewHub={() => goToReviewHub("home")}
           />
         )}
@@ -410,10 +417,15 @@ export default function App({ initialProgress, persistProgress = saveProgress })
             activeTrack={activeTrack}
             activePath={activePath}
             goToHome={goToHome}
+            goToTeam={goToTeam}
             levelCount={activeLevels.length}
             resetProgress={resetProgress}
             totalXp={totalXp}
           />
+        )}
+
+        {screen === "team" && (
+          <TeamScreen goToHome={goToHome} />
         )}
 
         {screen === "levels" && (

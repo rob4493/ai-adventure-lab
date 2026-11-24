@@ -201,6 +201,265 @@
   outline-offset: 3px;
 }
 
+/* The team page mirrors the circuit-lab identity while keeping portraits readable. */
+.team-screen {
+  min-height: 100vh;
+  padding: 1.25rem;
+  background:
+    linear-gradient(115deg, rgba(11, 16, 55, 0.96), rgba(15, 31, 74, 0.9) 58%, rgba(16, 62, 89, 0.9)),
+    url("./assets/pixel-circuit-workspace.svg") center / cover fixed no-repeat,
+    #09102c;
+}
+
+.team-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-radius: 1.25rem;
+  background: rgba(10, 18, 49, 0.7);
+  box-shadow: 0 28px 80px rgba(2, 6, 23, 0.48);
+}
+
+.team-shell::before,
+.team-shell::after {
+  position: absolute;
+  z-index: 0;
+  width: 20rem;
+  height: 20rem;
+  border: 1px solid rgba(96, 165, 250, 0.16);
+  content: "";
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.team-shell::before { top: -13rem; left: -8rem; }
+.team-shell::after { right: -11rem; bottom: -13rem; }
+
+.team-nav,
+.team-hero,
+.team-roster {
+  position: relative;
+  z-index: 1;
+}
+
+.team-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.2);
+  background: rgba(12, 27, 65, 0.62);
+}
+
+.team-brand {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.team-home-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid rgba(125, 211, 252, 0.52);
+  border-radius: 0.75rem;
+  color: #dbeafe;
+  font-weight: 750;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.team-home-button:hover {
+  border-color: #67e8f9;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+.team-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+  gap: 3rem;
+  align-items: center;
+  padding: 3.5rem 2rem 2.75rem;
+}
+
+.team-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.1);
+  color: #67e8f9;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.team-hero h1 {
+  max-width: 54rem;
+  margin-top: 1.25rem;
+  font-size: 4.5rem;
+  font-weight: 950;
+  line-height: 0.98;
+}
+
+.team-hero h1 span { color: #67e8f9; }
+
+.team-hero-copy > p {
+  max-width: 54rem;
+  margin-top: 1.5rem;
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.team-pixel-card {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.9fr) minmax(9rem, 1.1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid rgba(103, 232, 249, 0.48);
+  border-bottom: 3px solid #67e8f9;
+  border-radius: 1rem;
+  background: rgba(13, 38, 75, 0.88);
+  box-shadow: 0 18px 42px rgba(2, 6, 23, 0.32);
+}
+
+.team-pixel-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.75rem;
+  object-fit: cover;
+  object-position: 45% 35%;
+}
+
+.team-pixel-kicker {
+  color: #67e8f9;
+  font-size: 0.78rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.team-pixel-card h2 {
+  margin-top: 0.45rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+}
+
+.team-pixel-card div > p:last-child {
+  margin-top: 0.4rem;
+  color: #bac8df;
+  line-height: 1.55;
+}
+
+.team-roster {
+  padding: 1rem 2rem 3rem;
+}
+
+.team-roster-heading {
+  margin-bottom: 1.25rem;
+}
+
+.team-roster-heading h2 {
+  margin-top: 0.35rem;
+  font-size: 1.65rem;
+  font-weight: 900;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.team-member {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 0.75rem;
+  background: rgba(7, 15, 38, 0.86);
+  box-shadow: 0 16px 34px rgba(2, 6, 23, 0.28);
+}
+
+.team-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: #111827;
+}
+
+.team-portrait-frame::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background: linear-gradient(transparent, rgba(5, 10, 28, 0.64));
+  content: "";
+  pointer-events: none;
+}
+
+.team-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-member-copy {
+  min-height: 7.5rem;
+  padding: 1rem;
+  border-top: 3px solid var(--team-accent);
+}
+
+.team-member-copy h3 {
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+.team-member-copy p {
+  margin-top: 0.45rem;
+  color: var(--team-accent);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.team-member-cyan { --team-accent: #67e8f9; }
+.team-member-sky { --team-accent: #7dd3fc; }
+.team-member-amber { --team-accent: #fcd34d; }
+.team-member-mint { --team-accent: #6ee7b7; }
+.team-member-violet { --team-accent: #c4b5fd; }
+
+@media (max-width: 1050px) {
+  .team-hero h1 { font-size: 3.6rem; }
+  .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .team-hero { grid-template-columns: 1fr; gap: 2rem; }
+  .team-pixel-card { max-width: 32rem; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .team-screen { padding: 0.75rem; }
+  .team-nav { align-items: flex-start; padding: 1.1rem; }
+  .team-brand { max-width: 8rem; font-size: 1rem; }
+  .team-home-button { padding-inline: 0.75rem; font-size: 0.85rem; }
+  .team-hero { padding: 2rem 1.1rem; }
+  .team-hero h1 { font-size: 2.65rem; }
+  .team-hero-copy > p { font-size: 1rem; line-height: 1.65; }
+  .team-pixel-card { grid-template-columns: 7rem minmax(0, 1fr); gap: 0.9rem; }
+  .team-pixel-card h2 { font-size: 1.15rem; }
+  .team-roster { padding: 0.5rem 1.1rem 2rem; }
+  .team-roster-heading h2 { font-size: 1.35rem; }
+  .team-grid { grid-template-columns: 1fr; }
+  .team-member { display: grid; grid-template-columns: 7.75rem minmax(0, 1fr); }
+  .team-portrait-frame { aspect-ratio: 1 / 1; }
+  .team-member-copy { min-height: auto; border-top: 0; border-left: 3px solid var(--team-accent); }
+}
+
 .app-button:disabled {
   cursor: not-allowed;
   border-color: rgba(71, 85, 105, 0.78);
@@ -351,6 +610,41 @@
 
 .intro-principle-human { border-color: #fbbf24; color: #fde68a; }
 .intro-principle-success { border-color: #34d399; color: #a7f3d0; }
+
+.intro-utility-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+}
+
+.intro-team-link,
+.intro-settings {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 800;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.intro-team-link {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(103, 232, 249, 0.42);
+  border-radius: 0.7rem;
+  background: rgba(34, 211, 238, 0.1);
+  color: #cffafe;
+}
+
+.intro-team-link:hover {
+  border-color: #67e8f9;
+  background: rgba(34, 211, 238, 0.16);
+  color: white;
+}
+
+.intro-settings { color: #94a3b8; }
+.intro-settings:hover { color: white; }
 
 /* The dashboard uses path-specific portals instead of a uniform list of panels. */
 .dashboard-screen {
@@ -610,10 +904,11 @@
   font-weight: 850;
 }
 
-.dashboard-utility-actions { display: grid; gap: 0.75rem; margin-top: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dashboard-utility-actions { display: grid; gap: 0.75rem; margin-top: 1rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .dashboard-utility-button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 0.75rem; background: rgba(15, 23, 42, 0.7); color: #cbd5e1; font-size: 0.82rem; font-weight: 800; transition: border-color 160ms ease, color 160ms ease; }
 .dashboard-utility-button:hover { border-color: rgba(103, 232, 249, 0.55); color: white; }
 .dashboard-utility-button.review { border-color: rgba(251, 191, 36, 0.34); color: #fde68a; }
+.dashboard-utility-button.team { border-color: rgba(103, 232, 249, 0.44); color: #cffafe; }
 
 .dashboard-sidebar { display: grid; gap: 1rem; }
 

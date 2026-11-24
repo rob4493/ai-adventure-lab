@@ -5,6 +5,7 @@ import {
   Lightbulb,
   Settings,
   Sparkles,
+  UsersRound,
 } from "lucide-react";
 import pixelGuide from "../assets/pixel-guide.webp";
 
@@ -12,6 +13,7 @@ export default function IntroScreen({
   goToHome,
   goToLevels,
   goToSettings,
+  goToTeam,
   hasStarted,
 }) {
   return (
@@ -62,14 +64,25 @@ export default function IntroScreen({
             </button>
           </div>
 
-          <button
-            aria-label="Open settings and about"
-            onClick={goToSettings}
-            className="intro-settings mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-slate-400 transition hover:text-white"
-          >
-            <Settings size={16} aria-hidden="true" />
-            Settings & About
-          </button>
+          <div className="intro-utility-actions mt-5">
+            <button
+              type="button"
+              onClick={goToTeam}
+              className="intro-team-link"
+            >
+              <UsersRound size={18} aria-hidden="true" />
+              Meet the Team
+            </button>
+
+            <button
+              aria-label="Open settings and about"
+              onClick={goToSettings}
+              className="intro-settings"
+            >
+              <Settings size={16} aria-hidden="true" />
+              Settings & About
+            </button>
+          </div>
         </section>
 
         <aside className="intro-guide" aria-label="Meet Pixel, your AI literacy guide">

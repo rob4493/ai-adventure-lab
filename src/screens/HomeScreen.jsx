@@ -9,6 +9,7 @@ import {
   Settings,
   Sparkles,
   Users,
+  UsersRound,
 } from "lucide-react";
 import SkillProgress from "../components/SkillProgress";
 import pixelGuide from "../assets/pixel-guide.webp";
@@ -38,6 +39,7 @@ export default function HomeScreen({
   followDashboardGuidance,
   goToIntro,
   goToSettings,
+  goToTeam,
   goToReviewHub,
   selectTrack,
   tracks,
@@ -136,6 +138,9 @@ export default function HomeScreen({
             <div className="dashboard-utility-actions">
               <button onClick={goToReviewHub} className="dashboard-utility-button review">
                 <BookOpenCheck size={18} aria-hidden="true" />Review Hub
+              </button>
+              <button onClick={goToTeam} className="dashboard-utility-button team">
+                <UsersRound size={18} aria-hidden="true" />Meet the Team
               </button>
               <button onClick={goToSettings} className="dashboard-utility-button">
                 <Settings size={18} aria-hidden="true" />Settings & About
