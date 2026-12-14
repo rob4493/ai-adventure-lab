@@ -1,10 +1,12 @@
+// Keep the original prefix so activation can retire caches from before the rebrand.
 const cachePrefix = "ai-adventure-lab-";
-const appCache = `${cachePrefix}v3`;
+const appCache = `${cachePrefix}v4`;
 const appShell = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
-  "/favicon.svg"
+  "/ailearn-icon-192.png",
+  "/ailearn-icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

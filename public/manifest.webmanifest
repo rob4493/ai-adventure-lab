@@ -1,10 +1,16 @@
 {
-  "name": "AI Adventure Lab",
-  "short_name": "AI Lab",
+  "name": "AILearn",
+  "short_name": "AILearn",
   "description": "A mobile-first AI literacy game prototype with bite-size challenges, feedback, XP, and level progression.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "theme_color": "#151921",
+  "background_color": "#10151d",
+  "icons": [
+    { "src": "/ailearn-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ailearn-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
   "orientation": "portrait",
   "categories": [
     "education",

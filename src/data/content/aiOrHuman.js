@@ -48,20 +48,6 @@ const aiOrHumanContent = {
       },
       {
         statement:
-          "In conclusion, technology has both advantages and disadvantages for students in today's rapidly changing world.",
-        correctAnswer: "ai",
-        feedback: {
-          correct:
-            "This is a safe, balanced sentence that could fit almost any essay. That broadness is a common AI signal.",
-          incorrect:
-            "The sentence is not wrong, but it is vague and formulaic, with no specific argument or student voice.",
-        },
-        topic: "Formulaic essay language",
-        concept:
-          "AI text often defaults to balanced, low-risk statements that sound reasonable but do not say much.",
-      },
-      {
-        statement:
           "I was going to argue that phones only distract us, but then I remembered I learned half the chemistry unit from videos my teacher posted when I was sick.",
         correctAnswer: "human",
         feedback: {
@@ -73,6 +59,20 @@ const aiOrHumanContent = {
         topic: "Reflective revision",
         concept:
           "Human writing often shows how a person changed their mind or noticed an exception from real experience.",
+      },
+      {
+        statement:
+          "In conclusion, technology has both advantages and disadvantages for students in today's rapidly changing world.",
+        correctAnswer: "ai",
+        feedback: {
+          correct:
+            "This is a safe, balanced sentence that could fit almost any essay. That broadness is a common AI signal.",
+          incorrect:
+            "The sentence is not wrong, but it is vague and formulaic, with no specific argument or student voice.",
+        },
+        topic: "Formulaic essay language",
+        concept:
+          "AI text often defaults to balanced, low-risk statements that sound reasonable but do not say much.",
       },
       {
         statement:
@@ -104,20 +104,6 @@ const aiOrHumanContent = {
       },
       {
         statement:
-          "Robotics club helped me develop teamwork, problem-solving abilities, and a passion for STEM innovation.",
-        correctAnswer: "ai",
-        feedback: {
-          correct:
-            "This sounds AI-like because it uses common resume-style phrases without showing what actually happened.",
-          incorrect:
-            "The sentence is plausible, but it is generic enough to fit thousands of students.",
-        },
-        topic: "Resume-style generality",
-        concept:
-          "AI writing often relies on impressive but interchangeable phrases. Specific evidence makes writing stronger.",
-      },
-      {
-        statement:
           "For the first two weeks in robotics, my main job was holding wires and pretending I knew which sensor was which, but by competition day I could explain why the left motor kept drifting.",
         correctAnswer: "human",
         feedback: {
@@ -129,6 +115,20 @@ const aiOrHumanContent = {
         topic: "Lived growth detail",
         concept:
           "Specific growth stories are stronger than generic skill claims because they show what changed.",
+      },
+      {
+        statement:
+          "Robotics club helped me develop teamwork, problem-solving abilities, and a passion for STEM innovation.",
+        correctAnswer: "ai",
+        feedback: {
+          correct:
+            "This sounds AI-like because it uses common resume-style phrases without showing what actually happened.",
+          incorrect:
+            "The sentence is plausible, but it is generic enough to fit thousands of students.",
+        },
+        topic: "Resume-style generality",
+        concept:
+          "AI writing often relies on impressive but interchangeable phrases. Specific evidence makes writing stronger.",
       },
     ],
   },
@@ -192,19 +192,6 @@ const aiOrHumanContent = {
       },
       {
         statement:
-          "I got 21 because I added 3, then 5, then 7, but I might be seeing the pattern wrong.",
-        correctAnswer: "human",
-        feedback: {
-          correct:
-            "The answer shows working, uncertainty, and a possible mistake, which feels like a person reasoning in real time.",
-          incorrect:
-            "The uncertainty and scratch-work style are strong human clues.",
-        },
-        concept:
-          "Imperfect reasoning can be informative. Humans often expose the path they took, including uncertainty or possible errors.",
-      },
-      {
-        statement:
           "The sequence alternates between multiplying by 2 and subtracting 1; therefore, the next value is 23.",
         correctAnswer: "ai",
         feedback: {
@@ -215,6 +202,19 @@ const aiOrHumanContent = {
         },
         concept:
           "Confidence is not the same as truth or humanness. AI-generated reasoning often presents a neat rule even when more checking is needed.",
+      },
+      {
+        statement:
+          "I got 21 because I added 3, then 5, then 7, but I might be seeing the pattern wrong.",
+        correctAnswer: "human",
+        feedback: {
+          correct:
+            "The answer shows working, uncertainty, and a possible mistake, which feels like a person reasoning in real time.",
+          incorrect:
+            "The uncertainty and scratch-work style are strong human clues.",
+        },
+        concept:
+          "Imperfect reasoning can be informative. Humans often expose the path they took, including uncertainty or possible errors.",
       },
       {
         statement:

@@ -4,6 +4,13 @@ import {
   promptBuilderContent,
   questionChoiceContent,
 } from "./content/index.js";
+import { aiVsHumanReplay, promptBuilderReplay } from "./content/highSchoolReplays.js";
+
+const promptBuilder = promptBuilderContent.blockBuilder;
+// Alternate familiar and new scenarios so a replay still covers eight rounds.
+const promptBuilderReplayRounds = promptBuilder.rounds.map((round, index) =>
+  index % 2 === 0 ? round : promptBuilderReplay[(index - 1) / 2]
+);
 
 // High school path: metadata controls progression while content files hold the rounds.
 const levels = [
@@ -20,7 +27,7 @@ const levels = [
       "Spot signals that make writing feel AI-generated or personally human.",
     takeaway:
       "You practiced spotting signals like lived detail, generic phrasing, disclaimers, and personal memory.",
-    content: aiOrHumanContent.aiVsHuman,
+    content: { ...aiOrHumanContent.aiVsHuman, replayRounds: aiVsHumanReplay },
   },
   {
     id: 2,
@@ -65,7 +72,7 @@ const levels = [
       "Learn prompt building blocks, then assemble stronger complete prompts.",
     takeaway:
       "You practiced building prompts from role, task, context, constraints, format, and examples.",
-    content: promptBuilderContent.blockBuilder,
+    content: { ...promptBuilder, replayRounds: promptBuilderReplayRounds },
   },
   {
     id: 5,

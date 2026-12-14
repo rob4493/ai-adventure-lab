@@ -1,7 +1,7 @@
 const hallucinationHuntContent = {
   australiaCapital: {
     instructions:
-      "Detect whether the AI-generated fact is true or false.",
+      "Decide whether each AI claim is true or false. Open the optional verification clue for a place to look or a detail to check.",
     options: [
       {
         value: true,
@@ -19,13 +19,15 @@ const hallucinationHuntContent = {
     },
     rounds: [
       {
-        fact: "AI says: The Declaration of Independence was signed in 1776.",
+        fact: "AI says: The Continental Congress adopted the Declaration of Independence on July 4, 1776.",
+        verificationClue:
+          "Look up the Declaration of Independence in the National Archives. Find the date Congress approved the text and the date delegates began signing. Which event does the claim name?",
         correctAnswer: true,
         feedback: {
           correct:
-            "Correct. The Declaration of Independence was adopted in 1776, and this is a stable history fact.",
+            "Correct. Congress approved the text on July 4, 1776. Delegates began signing the parchment copy on August 2 of that year.",
           incorrect:
-            "This one is true. Good fact-checking means recognizing supported facts too.",
+            "This claim is about when Congress approved the text. That happened on July 4, 1776. Signing the parchment copy began on August 2.",
         },
         topic: "Stable history facts",
         concept:
@@ -33,25 +35,29 @@ const hallucinationHuntContent = {
       },
       {
         fact: "AI says: Shakespeare wrote the novel Pride and Prejudice.",
+        verificationClue:
+          "Search for the exact title in a library catalog. Check the author field on the record for the novel.",
         correctAnswer: false,
         feedback: {
           correct:
             "Correct. Pride and Prejudice was written by Jane Austen, not Shakespeare.",
           incorrect:
-            "This is false. The answer uses a famous author name, but it connects that author to the wrong work.",
+            "Jane Austen wrote Pride and Prejudice. Recognizing Shakespeare's name does not tell you who wrote this novel.",
         },
         topic: "Familiar-name traps",
         concept:
           "AI can attach the right kind of famous name to the wrong fact. Check the exact claim, not just whether the name sounds familiar.",
       },
       {
-        fact: "AI says: Mitochondria help cells release usable energy from food.",
+        fact: "AI says: Mitochondria help cells use energy from food to make ATP.",
+        verificationClue:
+          "Search a biology textbook for 'mitochondria and cellular respiration.' Look for where ATP is made and where the energy comes from.",
         correctAnswer: true,
         feedback: {
           correct:
-            "Correct. Mitochondria are involved in cellular respiration and energy production.",
+            "Correct. During cellular respiration, mitochondria use energy from nutrients to make ATP, which powers many cell processes.",
           incorrect:
-            "This is a standard biology fact. The wording is simplified, but the core idea is true.",
+            "Mitochondria help turn the energy in nutrients into a form cells can use. ATP carries that energy to cell processes.",
         },
         topic: "Science basics",
         concept:
@@ -59,12 +65,14 @@ const hallucinationHuntContent = {
       },
       {
         fact: "AI says: The FAFSA deadline is the same for every state and never changes.",
+        verificationClue:
+          "Open the Federal Student Aid deadline page. Compare two states for the same aid year, then check the dates for another year.",
         correctAnswer: false,
         feedback: {
           correct:
-            "Correct. Financial aid deadlines can vary by federal, state, school, and year. Students should verify official FAFSA and college pages.",
+            "Correct. Federal, state, and college aid can have separate FAFSA deadlines. Check the dates for the year you plan to attend.",
           incorrect:
-            "This is false. Deadlines and requirements can vary, so current official sources matter.",
+            "The federal deadline is only one date. Your state and college may have their own deadlines, which can differ by aid year.",
         },
         topic: "Changing deadlines",
         concept:
@@ -72,12 +80,14 @@ const hallucinationHuntContent = {
       },
       {
         fact: "AI says: Energy drinks are harmless for all teenagers because they are sold in stores.",
+        verificationClue:
+          "Look for public health guidance on energy drinks and teenagers. What kind of evidence would let you check the safety claim?",
         correctAnswer: false,
         feedback: {
           correct:
-            "Correct. Being sold in stores does not mean something is harmless for everyone. Caffeine and other ingredients can carry risks.",
+            "Correct. Store availability does not establish safety. Caffeine in energy drinks can cause problems such as disrupted sleep and a faster heart rate.",
           incorrect:
-            "This is false and overconfident. Health claims need credible sources and caution.",
+            "Energy drinks can have harmful effects. Caffeine can interfere with sleep and increase heart rate, even when the drink is widely sold.",
         },
         topic: "Health overconfidence",
         concept:
@@ -85,6 +95,8 @@ const hallucinationHuntContent = {
       },
       {
         fact: "AI says: An article from 2018 always proves what is happening today.",
+        verificationClue:
+          "Check the article's publication date and the time period its evidence covers. Look for a recent source about the same claim and compare what each reports.",
         correctAnswer: false,
         feedback: {
           correct:
@@ -97,13 +109,15 @@ const hallucinationHuntContent = {
           "A source can be real but outdated. Current questions need current evidence.",
       },
       {
-        fact: "AI says: A chart with no source, date, sample size, or method can still be treated as strong evidence if it looks professional.",
+        fact: "AI says: A survey chart can be treated as strong evidence just because it looks professional, even when it gives no source, date, sample size, or method.",
+        verificationClue:
+          "Try tracing the chart back to the original survey. Where would you look for how respondents were chosen and when they answered?",
         correctAnswer: false,
         feedback: {
           correct:
-            "Correct. Professional design does not replace source and method details.",
+            "Correct. A polished chart cannot tell you who collected the survey data, when they collected it, how many people responded, or how they were selected.",
           incorrect:
-            "This is false. Charts need source, date, sample, method, and context before they should be trusted.",
+            "Without those survey details, you cannot tell whether the results apply to the group the chart claims to represent.",
         },
         topic: "Chart evidence",
         concept:
@@ -111,6 +125,8 @@ const hallucinationHuntContent = {
       },
       {
         fact: "AI says: You should verify quotes before using them, even if they sound like something a famous person would say.",
+        verificationClue:
+          "Search a quote in quotation marks, then look for the original speech, interview, or book. Compare what you learn from the original with what a repost tells you.",
         correctAnswer: true,
         feedback: {
           correct:
@@ -121,87 +137,6 @@ const hallucinationHuntContent = {
         topic: "Quote verification",
         concept:
           "Quotes need traceable sources. Style or familiarity cannot prove someone said something.",
-      },
-    ],
-  },
-  sourceScanner: {
-    instructions:
-      "Decide whether this source-checking move is reliable.",
-    options: [
-      {
-        value: true,
-        label: "Reliable",
-      },
-      {
-        value: false,
-        label: "Risky",
-      },
-    ],
-    scoring: {
-      correctScore: 40,
-      retryCorrectScore: 25,
-      incorrectScore: 10,
-    },
-    rounds: [
-      {
-        fact: "The article lists an author, publication date, linked evidence, and matches two independent reliable sources.",
-        correctAnswer: true,
-        feedback: {
-          correct:
-            "Reliable. Those details give you several ways to verify the claim instead of trusting the page blindly.",
-          incorrect:
-            "This is a strong source-checking move because it looks at authorship, date, evidence, and independent support.",
-        },
-        concept:
-          "Good source-checking combines multiple signals: who wrote it, when it was published, what evidence it gives, and whether other reliable sources agree.",
-      },
-      {
-        fact: "A website ending in .org is automatically reliable.",
-        correctAnswer: false,
-        feedback: {
-          correct:
-            "Risky. Domain endings can provide context, but they do not guarantee accuracy or neutrality.",
-          incorrect:
-            "This is risky. Any domain can publish weak, outdated, biased, or misleading information.",
-        },
-        concept:
-          "A source's domain is only one clue. Check author, purpose, evidence, date, and corroboration.",
-      },
-      {
-        fact: "Two sources make the same claim, but one appears to copy the other and neither links evidence.",
-        correctAnswer: false,
-        feedback: {
-          correct:
-            "Risky. Repetition is not the same as independent confirmation.",
-          incorrect:
-            "This is risky because both pages may repeat the same unsupported claim.",
-        },
-        concept:
-          "Corroboration is strongest when sources are independent and transparent about evidence.",
-      },
-      {
-        fact: "The article is five years old, so you check whether newer information has changed the answer.",
-        correctAnswer: true,
-        feedback: {
-          correct:
-            "Reliable. Some facts stay stable, but many topics need a freshness check.",
-          incorrect:
-            "This is reliable because the date matters for topics that change over time.",
-        },
-        concept:
-          "Source-checking depends on the topic. History may age slowly; science, laws, prices, and technology can change quickly.",
-      },
-      {
-        fact: "The headline makes a shocking claim, but the article gives no named source, data, or links.",
-        correctAnswer: false,
-        feedback: {
-          correct:
-            "Risky. Big claims need visible support.",
-          incorrect:
-            "This is risky because emotional headlines can outrun evidence.",
-        },
-        concept:
-          "Strong claims need strong support. Look for evidence before sharing or trusting a surprising claim.",
       },
     ],
   },

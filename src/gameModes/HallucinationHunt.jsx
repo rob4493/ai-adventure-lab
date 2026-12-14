@@ -300,6 +300,18 @@ export default function HallucinationHunt({
             )}
           </div>
 
+          {round.verificationClue && (
+            <details key={roundIndex} className="app-inset-surface mb-4 rounded-xl">
+              <summary className="min-h-11 cursor-pointer rounded-xl px-3 py-2.5 text-sm font-bold text-cyan-100 focus-visible:outline-2 focus-visible:outline-cyan-200">
+                <SearchCheck className="mx-1 inline-block align-text-bottom" size={17} aria-hidden="true" />
+                Verification clue
+              </summary>
+              <p className="px-3 pb-3 text-sm leading-relaxed text-slate-200">
+                {round.verificationClue}
+              </p>
+            </details>
+          )}
+
           {roundGuidance && !guidanceVisible && !answered && (
             <button
               onClick={() => setShowGuidance(true)}

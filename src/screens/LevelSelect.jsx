@@ -1,8 +1,8 @@
 import LevelCard from "../components/LevelCard";
-import { SearchCheck } from "lucide-react";
+import { BookOpenCheck, CheckCircle2, Lightbulb, SearchCheck, Star, TrendingUp } from "lucide-react";
 import BackgroundDetails from "../components/BackgroundDetails";
 import { pathThemes } from "../data/pathThemes";
-import pixelGuide from "../assets/pixel-guide.webp";
+import pixelGuide from "../assets/pixel-fullbody.png";
 export default function LevelSelect({
   learningPath,
   levels,
@@ -14,6 +14,9 @@ export default function LevelSelect({
 }) {
   const worldDetails = learningPath.worlds ?? track.worlds ?? {};
   const isElementaryPath = learningPath.id === "elementary";
+  const completed = levels.filter((level) => level.completed);
+  const xp = completed.reduce((total, level) => total + (level.score ?? 0), 0);
+  const percent = levels.length ? Math.round(completed.length / levels.length * 100) : 0;
   const theme = isElementaryPath
     ? {
         label: "Solve missions. Follow clues. Stay curious.",
@@ -35,7 +38,7 @@ export default function LevelSelect({
       isElementaryPath ? "elementary-theme" : ""
     }`}>
       
-      <div className="max-w-md mx-auto">
+      <div className="mission-shell max-w-md mx-auto">
         
         <button
           aria-label="Back to learning dashboard"
@@ -45,7 +48,9 @@ export default function LevelSelect({
           &lt; Back
         </button>
 
-        <div className={`app-panel mb-5 rounded-2xl p-5 ${isElementaryPath ? "missionOverview" : ""} ${theme ? "pathOverview" : ""}`}>
+        <div className="mission-layout">
+        <div className="mission-main">
+        <div className={`mission-hero app-panel mb-5 rounded-2xl p-5 ${isElementaryPath ? "missionOverview" : ""} ${theme ? "pathOverview" : ""}`}>
           {theme?.id && <BackgroundDetails path={theme.id} />}
           {isElementaryPath && (
             <img
@@ -111,6 +116,40 @@ export default function LevelSelect({
               </div>
             </section>
           ))}
+        </div>
+        </div>
+        {/* Desktop context is derived from the same levels as the mission list. */}
+        <aside className="mission-sidebar" aria-label="Path progress">
+          <section className="app-panel mission-summary">
+            <h2><TrendingUp size={21} aria-hidden="true" /> Your progress</h2>
+            <p className="mission-progress-count">{completed.length} / {levels.length}</p>
+            <p>Missions complete</p>
+            <progress aria-label="Missions complete" value={completed.length} max={levels.length || 1} />
+            <p className="text-sm">{percent}% of this path complete</p>
+          </section>
+          <section className="app-panel mission-summary">
+            <h2><Star size={21} aria-hidden="true" /> Your XP</h2>
+            <p className="mission-progress-count">{xp} <span className="text-base">XP</span></p>
+          </section>
+          <section className="app-panel mission-summary">
+            <h2><BookOpenCheck size={21} aria-hidden="true" /> Learning goals</h2>
+            <ul className="mission-goals">
+              {levels.map((level) => (
+                <li key={level.id}>
+                  <CheckCircle2 size={17} aria-hidden="true" className={level.completed ? "text-emerald-300" : "text-slate-500"} />
+                  <span>{level.title}<small>{level.completed ? "Complete" : level.unlocked ? "Ready to start" : "Locked"}</small></span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="app-panel mission-summary">
+            <h2><Lightbulb size={21} aria-hidden="true" /> Tip from Pixel</h2>
+            <p>{completed.length === levels.length
+              ? "Revisit a mission or open the Review Hub to practice skills."
+              : "Try the next unlocked mission. Take your time and check the clues."}</p>
+            <button className="app-back-button mt-3" onClick={goToReviewHub}>Open Review Hub</button>
+          </section>
+        </aside>
         </div>
       </div>
     </div>

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Sparkles, Trophy } from "lucide-react";
 import StarRating from "../components/StarRating";
 
-const feedbackUrl = "https://forms.gle/Y4RE3SGALJJzw9bo6";
+import { feedbackUrl } from "../data/siteLinks";
 // Keep score animation respectful of the user's system motion setting.
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&

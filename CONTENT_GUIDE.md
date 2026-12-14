@@ -1,4 +1,4 @@
-# AI Adventure Lab Content Guide
+# AILearn Content Guide
 
 This guide keeps new content aligned with the current playable paths.
 
@@ -65,6 +65,9 @@ Core habits to reinforce:
 - check source title, author or organization, date, publication, link/DOI, and what the source actually supports
 - summarize or anonymize private details before asking AI for help
 - watch for confident answers that do not provide evidence
+- write verification clues that suggest what to check, without stating the verdict
+- vary strong-answer positions and explain why a prompt role fits its task
+- keep replay sets aligned with the original concepts, round count, and available points
 - choose fair criteria instead of shortcuts like confidence, popularity, device access, or background
 
 ## Middle School Student Standard
@@ -132,11 +135,9 @@ Everyday User content should focus on practical, common situations where AI can 
 
 Current playable categories:
 
-- Claim Check
-- AI Reality Check
-- Scams and Suspicious Messages
-- Better Everyday Prompts
-- Follow-Up Coach
+- News & Social Media: Claim Check and AI Reality Check
+- Scams & Suspicious Messages: suspicious requests, pressure tactics, links, codes, and payments
+- AI Usage & Best Practices: Better Everyday Prompts and Follow-Up Coach
 - Privacy & Safety: personal information, other people's privacy, permissions, and sharing controls
 
 Core habits to reinforce:

@@ -9,7 +9,7 @@ import {
   UserRound,
 } from "lucide-react";
 
-const feedbackUrl = "https://forms.gle/Y4RE3SGALJJzw9bo6";
+import { feedbackUrl } from "../data/siteLinks";
 
 export default function SettingsScreen({
   activePath,
@@ -50,11 +50,11 @@ export default function SettingsScreen({
           </p>
 
           <h1 className="mb-3 text-3xl font-bold leading-tight">
-            About AI Adventure Lab
+            About AILearn
           </h1>
 
           <p className="mb-6 leading-relaxed text-slate-300">
-            AI Adventure Lab is a prototype alpha for learning AI
+            AILearn is a prototype alpha for learning AI
             literacy through short game-like challenges, feedback, and
             prompt practice.
           </p>
@@ -107,7 +107,7 @@ export default function SettingsScreen({
 
           <div className="space-y-3">
             <div className="app-surface rounded-2xl p-4">
-              <div className="mb-2 flex items-center gap-2 text-cyan-200">
+              <div className="brand-accent-text mb-2 flex items-center gap-2">
                 <Info size={18} aria-hidden="true" />
                 <h2 className="font-bold">Prototype Version</h2>
               </div>
@@ -119,7 +119,7 @@ export default function SettingsScreen({
             </div>
 
             <div className="app-surface rounded-2xl p-4">
-              <div className="mb-2 flex items-center gap-2 text-amber-200">
+              <div className="brand-accent-text mb-2 flex items-center gap-2">
                 <Database size={18} aria-hidden="true" />
                 <h2 className="font-bold">Progress Storage</h2>
               </div>
@@ -134,7 +134,7 @@ export default function SettingsScreen({
             </div>
 
             <div className="app-surface rounded-2xl p-4">
-              <div className="mb-2 flex items-center gap-2 text-cyan-200">
+              <div className="brand-accent-text mb-2 flex items-center gap-2">
                 <ShieldCheck size={18} aria-hidden="true" />
                 <h2 className="font-bold">Privacy Note</h2>
               </div>
@@ -147,13 +147,13 @@ export default function SettingsScreen({
             </div>
 
             <div className="app-surface rounded-2xl p-4">
-              <div className="mb-2 flex items-center gap-2 text-violet-200">
+              <div className="brand-accent-text mb-2 flex items-center gap-2">
                 <UserRound size={18} aria-hidden="true" />
                 <h2 className="font-bold">About The Creator</h2>
               </div>
 
               <p className="text-sm leading-relaxed text-slate-300">
-                Hi, I&apos;m Rob. I&apos;m building AI Adventure Lab as a
+                Hi, I&apos;m Rob. I&apos;m building AILearn as a
                 hands-on way to help students and everyday users practice
                 using AI with curiosity, caution, and confidence. My goal is
                 to make AI literacy feel less intimidating and more practical.

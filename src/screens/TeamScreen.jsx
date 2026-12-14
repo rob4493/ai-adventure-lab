@@ -2,7 +2,7 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 import lynnPortrait from "../assets/team/Lynn.jpeg";
 import malgosiaPortrait from "../assets/team/Malgosia.jpeg";
 import paulaPortrait from "../assets/team/Paula.jpg";
-import pixelPortrait from "../assets/team/Pixel.jpg";
+import pixelPortrait from "../assets/pixel-fullbody.jpg";
 import robertPortrait from "../assets/team/Robert.jpeg";
 import zariaPortrait from "../assets/team/Zaria.jpeg";
 
@@ -45,19 +45,22 @@ const teamMembers = [
   },
 ];
 
-export default function TeamScreen({ goToHome }) {
+export default function TeamScreen({ goBack, backLabel }) {
   return (
     <div className="app-screen team-screen min-h-screen text-white">
       <main className="team-shell mx-auto w-full max-w-7xl">
         <header className="team-nav">
-          <p className="team-brand">AI Adventure Lab</p>
+          <p className="team-brand">
+            <img src="/ailearn-icon-192.png" alt="" width="36" height="36" />
+            AILearn
+          </p>
           <button
             type="button"
             className="team-home-button"
-            onClick={goToHome}
+            onClick={goBack}
           >
             <ArrowLeft size={18} aria-hidden="true" />
-            <span>Back to home</span>
+            <span>{backLabel}</span>
           </button>
         </header>
 

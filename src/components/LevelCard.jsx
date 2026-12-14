@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle, FileText, Lock, Sparkles } from "lucide-react";
 import StarRating from "./StarRating";
-import { getElementaryLevelArt } from "../data/elementaryLevelArt";
+import pixelGuide from "../assets/pixel-fullbody.png";
 
 export default function LevelCard({
   level,
@@ -10,7 +10,7 @@ export default function LevelCard({
 }) {
   const isElementaryTheme = level.theme === "elementary";
   const isCollegeTheme = level.theme === "college";
-  const levelArt = isElementaryTheme ? getElementaryLevelArt(level.title) : null;
+  const levelArt = isElementaryTheme ? pixelGuide : null;
   // Rotate research-note accents without tying presentation colors to lesson content.
   const collegeAccentClass = isCollegeTheme
     ? `college-card-accent-${((Number(level.id) - 1) % 4) + 1}`

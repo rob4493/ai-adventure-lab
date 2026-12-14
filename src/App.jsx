@@ -15,8 +15,10 @@ import TeamScreen from "./screens/TeamScreen";
 import PracticeScreen from "./screens/PracticeScreen";
 import { pathThemes } from "./data/pathThemes";
 import "./pathThemes.css";
+import "./responsive.css";
 import { createSkillProgress } from "./utils/skillProgress";
 import { createPracticeRounds, applyPracticeResult } from "./utils/targetedPractice";
+import { selectLevelAttempt } from "./utils/replayRounds";
 
 import audienceTracks, {
   defaultTrackId,
@@ -48,7 +50,7 @@ const loadProgress = () => {
   }
 };
 
-export default function App({ initialProgress, persistProgress = saveProgress }) {
+export default function App({ initialProgress, persistProgress = saveProgress, openAccount, guestAccountBar }) {
   const [screen, setScreen] = useState("intro");
 
   const [selectedLevel, setSelectedLevel] = useState(null);
@@ -71,6 +73,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
   const [lastWorldSummary, setLastWorldSummary] = useState(null);
   const [lastReviewSummary, setLastReviewSummary] = useState(null);
   const [reviewHubReturnScreen, setReviewHubReturnScreen] = useState("home");
+  const [teamReturnScreen, setTeamReturnScreen] = useState("intro");
 
   const activeTrack = useMemo(
     () => getTrackById(appProgress.activeTrackId),
@@ -148,6 +151,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
   };
 
   const goToTeam = () => {
+    setTeamReturnScreen(screen);
     setScreen("team");
   };
 
@@ -235,9 +239,9 @@ export default function App({ initialProgress, persistProgress = saveProgress })
   };
 
   const startLevel = (level) => {
-    if (!level.unlocked) return;
+    if (!level?.unlocked) return;
 
-    setSelectedLevel(level);
+    setSelectedLevel(selectLevelAttempt(level));
     setScreen("gameplay");
   };
 
@@ -259,20 +263,23 @@ export default function App({ initialProgress, persistProgress = saveProgress })
     const previousBest =
       progress.scoresByLevelId[selectedLevel.id] ?? 0;
     const isNewBest = score > previousBest;
+    const completedReview = reviewSummary && selectedLevel.content.replayRounds
+      ? { ...reviewSummary, playedReplayRounds: selectedLevel.playedReplayRounds }
+      : reviewSummary;
 
     setLastScore(score);
     setLastMaxScore(maxScore);
     setLastStars(stars);
     setPreviousBest(previousBest);
     setLastIsNewBest(isNewBest);
-    setLastReviewSummary(reviewSummary);
+    setLastReviewSummary(completedReview);
 
     const nextProgress = applyLevelResult(
       progress,
       selectedLevel.id,
       score,
       stars,
-      reviewSummary
+      completedReview
     );
     // World summaries appear only when the player completes the last level in that world.
     const worldLevels = activeLevels.filter(
@@ -315,20 +322,12 @@ export default function App({ initialProgress, persistProgress = saveProgress })
   );
 
   const replayLevel = () => {
-    setScreen("gameplay");
-  };
-
-  const replaySpecificLevel = (level) => {
-    if (!level.unlocked) return;
-
-    setSelectedLevel(level);
-    setScreen("gameplay");
+    startLevel(levelsWithProgress.find((level) => level.id === selectedLevel?.id));
   };
 
   const nextLevel = () => {
     if (canAdvance) {
-      setSelectedLevel(nextPlayableLevel);
-      setScreen("gameplay");
+      startLevel(nextPlayableLevel);
     } else {
       setScreen("levels");
     }
@@ -351,11 +350,12 @@ export default function App({ initialProgress, persistProgress = saveProgress })
 
   return (
     <MotionConfig reducedMotion="user">
-      <a className="skip-link" href="#app-main">
+      <a className="skip-link" href={screen === "intro" ? "#landing-main" : "#app-main"}>
         Skip to main content
       </a>
 
-      <div id="app-main" className={pathThemes[activePath?.id] && ["levels", "gameplay", "results", "review", "reviewHub", "practice"].includes(screen) ? `pathTheme theme${pathThemes[activePath.id].id} ${pathThemes[activePath.id].family ?? ""}` : ""}>
+      {screen !== "intro" && guestAccountBar}
+      <div id="app-main" tabIndex={-1} className={pathThemes[activePath?.id] && ["levels", "gameplay", "results", "review", "reviewHub", "practice"].includes(screen) ? `pathTheme theme${pathThemes[activePath.id].id} ${pathThemes[activePath.id].family ?? ""}` : ""}>
         {saveFailed && (
           <div role="status" className="relative z-50 bg-amber-100 px-4 py-3 text-center text-amber-950">
             <p>
@@ -378,6 +378,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
             goToSettings={goToSettings}
             goToTeam={goToTeam}
             hasStarted={completedCount > 0 || totalXp > 0}
+            openAccount={openAccount}
           />
         )}
 
@@ -425,7 +426,10 @@ export default function App({ initialProgress, persistProgress = saveProgress })
         )}
 
         {screen === "team" && (
-          <TeamScreen goToHome={goToHome} />
+          <TeamScreen
+            goBack={() => setScreen(teamReturnScreen)}
+            backLabel={teamReturnScreen === "intro" ? "Back to home" : teamReturnScreen === "settings" ? "Back to settings" : "Back to dashboard"}
+          />
         )}
 
         {screen === "levels" && (
@@ -453,7 +457,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
             goBack={() => setScreen(reviewHubReturnScreen)}
             learningPath={activePath}
             levels={levelsWithProgress}
-            replayLevel={replaySpecificLevel}
+            replayLevel={startLevel}
             track={activeTrack}
           />
         )}
@@ -470,7 +474,7 @@ export default function App({ initialProgress, persistProgress = saveProgress })
           <ReviewScreen
             level={selectedLevel}
             goLevels={() => setScreen("levels")}
-            replayLevel={replaySpecificLevel}
+            replayLevel={startLevel}
           />
         )}
 

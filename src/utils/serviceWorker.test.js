@@ -39,7 +39,7 @@ test("service worker activation removes only obsolete app caches", async () => {
     caches: {
       keys: async () => [
         "ai-adventure-lab-v1", "ai-adventure-lab-v2",
-        "ai-adventure-lab-v3", "other-app-v1", "shared-assets",
+        "ai-adventure-lab-v3", "ai-adventure-lab-v4", "other-app-v1", "shared-assets",
       ],
       delete: async (name) => { deleted.push(name); return true; },
     },
@@ -47,6 +47,6 @@ test("service worker activation removes only obsolete app caches", async () => {
   let activation;
   handlers.activate({ waitUntil: (promise) => { activation = promise; } });
   await activation;
-  assert.deepEqual(deleted, ["ai-adventure-lab-v1", "ai-adventure-lab-v2"]);
+  assert.deepEqual(deleted, ["ai-adventure-lab-v1", "ai-adventure-lab-v2", "ai-adventure-lab-v3"]);
   assert.equal(claimed, true);
 });

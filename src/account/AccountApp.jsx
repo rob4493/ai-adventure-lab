@@ -111,5 +111,12 @@ export default function AccountApp() {
   if (recovery) return <AuthScreen key="recovery" recovery finishRecovery={() => setRecovery(false)} goBack={() => setRecovery(false)} />;
   if (session) return <LearnerApp key={session.user.id} user={session.user} />;
   if (authOpen) return <AuthScreen goBack={() => setAuthOpen(false)} />;
-  return <><nav className="accountBar" aria-label="Account"><span>Guest mode · Progress saved on this device</span>{accountsEnabled ? <button onClick={() => setAuthOpen(true)}>Sign in / Create account</button> : <span className="accountComingSoon">Accounts coming soon</span>}</nav><App key="guest" /></>;
+  const openAccount = accountsEnabled && client ? () => setAuthOpen(true) : undefined;
+  const guestAccountBar = (
+    <nav className="accountBar" aria-label="Account">
+      <span>Guest mode &middot; Progress saved on this device</span>
+      {openAccount ? <button type="button" onClick={openAccount}>Sign in / Create account</button> : <span className="accountComingSoon">Accounts coming soon</span>}
+    </nav>
+  );
+  return <App key="guest" openAccount={openAccount} guestAccountBar={guestAccountBar} />;
 }

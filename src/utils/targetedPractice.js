@@ -3,7 +3,10 @@ import { getConceptStats, mergeConceptStats } from "./progress.js";
 // Reuse completed lessons, putting missed concepts first without unlocking new content.
 export const createPracticeRounds = (levels, topic) => levels
   .filter((level) => level.completed && level.unlocked && level.type !== "elementaryIntro")
-  .flatMap((level) => (level.content?.rounds ?? [])
+  .flatMap((level) => [...new Set([
+    ...(level.content?.rounds ?? []),
+    ...(level.content?.replayRounds ?? []),
+  ])]
     .filter((round) => (round.topic ?? level.skill) === topic)
     .map((round) => ({
       level,

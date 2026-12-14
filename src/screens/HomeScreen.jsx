@@ -12,8 +12,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import SkillProgress from "../components/SkillProgress";
-import pixelGuide from "../assets/pixel-guide.webp";
-import { getElementaryLevelArt } from "../data/elementaryLevelArt";
+import pixelGuide from "../assets/pixel-fullbody.png";
 
 const trackPresentation = {
   everyday: { className: "path-card-everyday", kicker: "Daily decisions", promise: "Check claims, scams, and everyday AI advice." },
@@ -51,10 +50,6 @@ export default function HomeScreen({
   const activeTitle = `${activeTrack.title}${activePath?.id !== activeTrack.id ? `: ${activePath.title}` : ""}`;
   const activePathId = activePath?.id ?? activeTrack.id;
   const isElementaryDashboard = activePathId === "elementary";
-  // Elementary recommendations reuse each mission's Pixel pose; other paths use the main guide art.
-  const guidanceArt = isElementaryDashboard
-    ? getElementaryLevelArt(dashboardGuidance?.level?.title) ?? pixelGuide
-    : pixelGuide;
   const guidanceTitle = dashboardGuidance?.level?.title ?? dashboardGuidance?.title;
   const guidanceButtonLabel = isElementaryDashboard
     ? dashboardGuidance?.buttonLabel?.replace(/Level/g, "Mission")
@@ -69,12 +64,12 @@ export default function HomeScreen({
         <header className="dashboard-hero">
           <div className="dashboard-hero-copy">
             <div className="mb-5 flex flex-wrap items-center gap-3">
-              <button aria-label="Back to intro screen" onClick={goToIntro} className="app-back-button min-h-11">
+              <button aria-label="Back to AILearn home" onClick={goToIntro} className="app-back-button min-h-11">
                 <ArrowLeft className="inline-block" size={16} aria-hidden="true" />
-                <span className="ml-1">Intro</span>
+                <span className="ml-1">Home</span>
               </button>
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1">
-                <Sparkles size={14} aria-hidden="true" className="text-cyan-200" />
+              <div className="brand-tint inline-flex items-center gap-2 rounded-full border px-3 py-1">
+                <Sparkles size={14} aria-hidden="true" />
                 <p className="app-kicker text-xs font-bold uppercase">Prototype Alpha</p>
               </div>
             </div>
@@ -91,7 +86,7 @@ export default function HomeScreen({
             <div className="dashboard-pixel-tip">
               <strong>Pixel&apos;s tip:</strong> Start with the path that matches the choices you make most often.
             </div>
-            <img className="dashboard-pixel" src={pixelGuide} alt="Pixel, the AI Adventure Lab circuit fox guide" />
+            <img className="dashboard-pixel" src={pixelGuide} alt="Pixel, the AILearn circuit fox guide" />
           </div>
         </header>
 
@@ -139,7 +134,7 @@ export default function HomeScreen({
               <button onClick={goToReviewHub} className="dashboard-utility-button review">
                 <BookOpenCheck size={18} aria-hidden="true" />Review Hub
               </button>
-              <button onClick={goToTeam} className="dashboard-utility-button team">
+              <button onClick={goToTeam} className="dashboard-utility-button">
                 <UsersRound size={18} aria-hidden="true" />Meet the Team
               </button>
               <button onClick={goToSettings} className="dashboard-utility-button">
@@ -190,7 +185,7 @@ export default function HomeScreen({
                   </button>
                 </div>
 
-                <img className="dashboard-next-pixel" src={guidanceArt} alt="" aria-hidden="true" />
+                <img className="dashboard-next-pixel" src={pixelGuide} alt="" aria-hidden="true" />
               </section>
             )}
 

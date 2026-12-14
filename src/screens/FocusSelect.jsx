@@ -82,7 +82,7 @@ export default function FocusSelect({
   // The same screen handles grades for students and focus areas for other paths.
 
   return (
-    <div className="app-screen focus-select-screen min-h-screen p-4 py-8 text-white">
+    <div className="app-screen min-h-screen p-4 py-8 text-white">
       <div className="mx-auto w-full max-w-3xl">
         <button
           aria-label="Back to learning dashboard"
@@ -95,7 +95,7 @@ export default function FocusSelect({
 
         <section className="app-panel rounded-2xl p-6 sm:p-8">
           <div className="mb-5 flex items-start gap-4">
-            <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-100">
+            <div className="brand-tint inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border">
               <Icon size={24} aria-hidden="true" />
             </div>
 

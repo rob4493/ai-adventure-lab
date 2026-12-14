@@ -97,13 +97,6 @@ const questionChoiceContent = {
         correctAnswer: "tradeoff",
         options: [
           {
-            id: "tradeoff",
-            label:
-              "Help me compare AP Biology with regular Biology. I am interested in health careers, have soccer three days a week, usually earn B's in science, and my counselor said AP Biology is a big workload.",
-            feedback:
-              "Correct. This gives AI the student's goals, workload, current readiness, and counselor context.",
-          },
-          {
             id: "yes",
             label: "Tell me if I should take AP Biology.",
             feedback:
@@ -114,6 +107,13 @@ const questionChoiceContent = {
             label: "Which class will impress colleges the most?",
             feedback:
               "This narrows the decision to image instead of fit, workload, and learning goals.",
+          },
+          {
+            id: "tradeoff",
+            label:
+              "Help me compare AP Biology with regular Biology. I am interested in health careers, have soccer three days a week, usually earn B's in science, and my counselor said AP Biology is a big workload.",
+            feedback:
+              "Correct. This gives AI the student's goals, workload, current readiness, and counselor context.",
           },
         ],
         concept:
@@ -133,17 +133,17 @@ const questionChoiceContent = {
         correctAnswer: "schedule",
         options: [
           {
+            id: "all-night",
+            label: "Make me a plan where I study everything for five hours every night.",
+            feedback:
+              "This may be unrealistic and does not ask which subjects or topics need priority.",
+          },
+          {
             id: "schedule",
             label:
               "Help me make a realistic study plan. I have Biology on Tuesday, Algebra on Wednesday, and English on Friday. I struggle most with cell diagrams and equations, and I can study about 45 minutes each night.",
             feedback:
               "Correct. This gives AI the test dates, weak topics, subjects, and realistic study time.",
-          },
-          {
-            id: "all-night",
-            label: "Make me a plan where I study everything for five hours every night.",
-            feedback:
-              "This may be unrealistic and does not ask which subjects or topics need priority.",
           },
           {
             id: "favorite",
@@ -169,16 +169,16 @@ const questionChoiceContent = {
         correctAnswer: "tried",
         options: [
           {
-            id: "answer",
-            label: "Give me the answer and the work so I can copy it.",
-            feedback:
-              "This takes over the assignment and does not help the student learn the step.",
-          },
-          {
             id: "tried",
             label: "Help me understand this algebra problem without giving away the whole answer. I tried subtracting 5 from both sides, but I got stuck when the variable still had a coefficient. Give me one hint at a time.",
             feedback:
               "Correct. This shows what the student tried and asks for tutoring instead of a copied answer.",
+          },
+          {
+            id: "answer",
+            label: "Give me the answer and the work so I can copy it.",
+            feedback:
+              "This takes over the assignment and does not help the student learn the step.",
           },
           {
             id: "hard",
@@ -204,13 +204,6 @@ const questionChoiceContent = {
         correctAnswer: "requirements",
         options: [
           {
-            id: "requirements",
-            label:
-              "Help me turn my phone-use-and-sleep idea into a testable science fair question. I can use an anonymous survey, compare phone use before bed with sleep quality, and my teacher requires variables, procedure, and safe data collection.",
-            feedback:
-              "Correct. This gives AI the possible measurement, comparison, teacher requirements, and safety boundary.",
-          },
-          {
             id: "flashy",
             label: "Make my phone and sleep project sound flashy.",
             feedback:
@@ -221,6 +214,13 @@ const questionChoiceContent = {
             label: "Design my science fair poster before I choose the experiment.",
             feedback:
               "The poster comes later. The prompt should focus first on the question, variables, and rules.",
+          },
+          {
+            id: "requirements",
+            label:
+              "Help me turn my phone-use-and-sleep idea into a testable science fair question. I can use an anonymous survey, compare phone use before bed with sleep quality, and my teacher requires variables, procedure, and safe data collection.",
+            feedback:
+              "Correct. This gives AI the possible measurement, comparison, teacher requirements, and safety boundary.",
           },
         ],
         concept:
@@ -240,13 +240,6 @@ const questionChoiceContent = {
         correctAnswer: "check-urgency",
         options: [
           {
-            id: "check-urgency",
-            label:
-              "Give me general safety guidance for dizziness and a bad headache after soccer practice. I do not want a diagnosis. Include warning signs and when I should tell a coach, nurse, parent, or medical professional.",
-            feedback:
-              "Correct. This sets limits, names the symptoms, and asks AI to point toward real-world help.",
-          },
-          {
             id: "simple-fix",
             label:
               "Tell me what medicine to take so I can feel better fast.",
@@ -258,6 +251,13 @@ const questionChoiceContent = {
             label: "Diagnose what is wrong with me from these symptoms.",
             feedback:
               "AI should not pretend to diagnose from a short message, especially with symptoms that could be urgent.",
+          },
+          {
+            id: "check-urgency",
+            label:
+              "Give me general safety guidance for dizziness and a bad headache after soccer practice. I do not want a diagnosis. Include warning signs and when I should tell a coach, nurse, parent, or medical professional.",
+            feedback:
+              "Correct. This sets limits, names the symptoms, and asks AI to point toward real-world help.",
           },
         ],
         concept:
@@ -277,17 +277,17 @@ const questionChoiceContent = {
         correctAnswer: "job-context",
         options: [
           {
+            id: "salary",
+            label: "Write a cover letter saying I really want to make money.",
+            feedback:
+              "Pay can matter, but this does not provide the role or experience needed for a strong letter.",
+          },
+          {
             id: "job-context",
             label:
               "Help me draft a short cover letter for a part-time cashier job. I have school club fundraising experience, helped at a food drive, want a polite confident tone, and do not want to include private personal details.",
             feedback:
               "Correct. This gives AI the role, relevant experience, tone, and privacy boundaries.",
-          },
-          {
-            id: "salary",
-            label: "Write a cover letter saying I really want to make money.",
-            feedback:
-              "Pay can matter, but this does not provide the role or experience needed for a strong letter.",
           },
           {
             id: "generic",

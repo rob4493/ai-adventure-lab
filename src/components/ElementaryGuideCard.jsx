@@ -1,5 +1,5 @@
 import { SearchCheck } from "lucide-react";
-import elementaryCircuitFox from "../assets/elementary-circuit-fox.png";
+import pixelGuide from "../assets/pixel-fullbody.png";
 
 // Keeps the Elementary guide treatment consistent anywhere the fox offers support.
 export default function ElementaryGuideCard({
@@ -33,7 +33,7 @@ export default function ElementaryGuideCard({
           aria-hidden="true"
           alt=""
           className="elementary-clue-fox"
-          src={elementaryCircuitFox}
+          src={pixelGuide}
         />
       </div>
     </div>

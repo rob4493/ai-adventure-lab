@@ -1,13 +1,31 @@
 import {
-  ArrowRight,
-  BrainCircuit,
-  CheckCircle2,
-  Lightbulb,
+  ChartNoAxesCombined,
+  Clock,
+  Gamepad2,
+  GraduationCap,
+  Laptop,
+  Building2,
+  Play,
   Settings,
-  Sparkles,
+  ShieldCheck,
   UsersRound,
 } from "lucide-react";
-import pixelGuide from "../assets/pixel-guide.webp";
+import pixel from "../assets/pixel-fullbody.png";
+import { feedbackUrl } from "../data/siteLinks";
+import "./landing.css";
+
+const benefits = [
+  { icon: Gamepad2, title: "Learn by doing", detail: "Play short lessons and real-world challenges." },
+  { icon: ShieldCheck, title: "Use AI responsibly", detail: "Check answers, protect privacy, and stay in control." },
+  { icon: ChartNoAxesCombined, title: "Track your progress", detail: "Earn XP, unlock levels, and revisit skills." },
+];
+
+const audiences = [
+  { icon: GraduationCap, name: "Students" },
+  { icon: UsersRound, name: "Everyday Users" },
+  { icon: Laptop, name: "Workplaces", planned: true },
+  { icon: Building2, name: "Organizations", planned: true },
+];
 
 export default function IntroScreen({
   goToHome,
@@ -15,107 +33,99 @@ export default function IntroScreen({
   goToSettings,
   goToTeam,
   hasStarted,
+  openAccount,
 }) {
+  const learn = hasStarted ? goToLevels : goToHome;
+  const learnLabel = hasStarted ? "Continue Learning" : "Start Learning";
+
   return (
-    <div className="app-screen intro-screen min-h-screen p-4 py-8 text-white">
-      <main className="intro-layout mx-auto w-full max-w-6xl">
-        <section className="intro-copy">
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1">
-            <Sparkles size={14} aria-hidden="true" className="text-cyan-200" />
-            <p className="app-kicker text-xs font-bold uppercase">
-              Prototype Alpha
-            </p>
-          </div>
-
-          <h1 className="mb-4 text-4xl font-bold leading-tight sm:text-5xl">
-            AI Adventure Lab
-          </h1>
-
-          <p className="mb-4 max-w-xl text-base leading-relaxed text-slate-100 sm:text-lg">
-            AI is powerful, but it works best when people stay curious,
-            careful, and in control. Humans and AI should work together,
-            not replace each other.
-          </p>
-
-          <p className="mb-7 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Explore short challenges about better questions, trustworthy
-            sources, privacy, bias, and knowing when an AI answer needs a
-            second look.
-          </p>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <button
-              aria-label={hasStarted ? "Continue learning" : "Start learning"}
-              onClick={goToLevels}
-              className="app-button app-button-primary text-base"
-            >
-              <BrainCircuit size={24} aria-hidden="true" />
-              <span>{hasStarted ? "Continue Learning" : "Start Learning"}</span>
-              <ArrowRight size={20} aria-hidden="true" />
+    <div className="landing-screen">
+      <header className="landing-header">
+        <div className="landing-container landing-header-row">
+          <a className="landing-brand" href="#app-main" aria-label="AILearn home">
+            <img src="/ailearn-icon-192.png" alt="" width="52" height="52" />
+            <span><span>AI</span>Learn</span>
+          </a>
+          <nav className="landing-nav" aria-label="Main navigation">
+            <a href="#app-main" aria-current="page">Home</a>
+            <button type="button" onClick={goToHome}>Learn</button>
+            <button type="button" onClick={goToTeam}>About Us</button>
+            <a href={feedbackUrl} target="_blank" rel="noreferrer" aria-label="Contact (opens feedback form in a new tab)">Contact</a>
+          </nav>
+          {openAccount ? (
+            <button type="button" className="landing-account" onClick={openAccount}>
+              Sign in / Create account
             </button>
+          ) : (
+            <span className="landing-account">
+              <Clock size={18} aria-hidden="true" /> Accounts Coming Soon
+            </span>
+          )}
+        </div>
+      </header>
 
-            <button
-              aria-label="Choose a learning path"
-              onClick={goToHome}
-              className="app-button app-button-secondary text-base"
-            >
-              Choose Your Path
-              <ArrowRight size={19} aria-hidden="true" />
-            </button>
-          </div>
-
-          <div className="intro-utility-actions mt-5">
-            <button
-              type="button"
-              onClick={goToTeam}
-              className="intro-team-link"
-            >
-              <UsersRound size={18} aria-hidden="true" />
-              Meet the Team
-            </button>
-
-            <button
-              aria-label="Open settings and about"
-              onClick={goToSettings}
-              className="intro-settings"
-            >
-              <Settings size={16} aria-hidden="true" />
-              Settings & About
-            </button>
+      <main id="landing-main" tabIndex={-1}>
+        <section className="landing-hero" aria-labelledby="landing-heading">
+          <div className="landing-container landing-hero-layout">
+            <div className="landing-hero-copy">
+              <h1 id="landing-heading"><span className="landing-brand-text"><span>AI</span>Learn</span></h1>
+              <p className="landing-tagline">Build real-world AI skills.</p>
+              <p className="landing-description">
+                Learn how to use AI effectively, safely, and responsibly through hands-on challenges.
+              </p>
+              <button type="button" className="landing-button landing-primary landing-hero-action" onClick={learn}>
+                <Play size={21} fill="currentColor" aria-hidden="true" /> {learnLabel}
+              </button>
+            </div>
+            <div className="landing-pixel">
+              <img src={pixel} alt="Pixel, the red circuit fox mascot wearing glasses" fetchPriority="high" />
+              <p className="landing-pixel-note"><strong>Meet <span>Pixel!</span></strong> Your AI learning guide.</p>
+            </div>
           </div>
         </section>
 
-        <aside className="intro-guide" aria-label="Meet Pixel, your AI literacy guide">
-          <div className="pixel-stage">
-            <div className="pixel-introduction">
-              <p className="app-kicker text-xs font-black uppercase">Meet Pixel</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-200">
-                Your guide for exploring AI with curiosity and good judgment.
-              </p>
+        <section className="landing-about" aria-labelledby="about-ailearn">
+          <div className="landing-container landing-about-layout">
+            <div className="landing-about-copy">
+              <h2 id="about-ailearn">What is AILearn?</h2>
+              <p>Practice using AI in everyday situations, from asking better questions to deciding when an answer needs a second look.</p>
             </div>
-            <img
-              className="pixel-mascot"
-              src={pixelGuide}
-              alt="Pixel, a friendly blue circuit fox with glasses and a colorful digital tail"
-            />
+            <ul className="landing-benefits">
+              {benefits.map(({ icon: Icon, title, detail }) => (
+                <li key={title}>
+                  <Icon size={30} aria-hidden="true" />
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </li>
+              ))}
+            </ul>
           </div>
+        </section>
 
-          <div className="intro-principles grid gap-3 sm:grid-cols-3">
-            <div className="intro-principle">
-              <BrainCircuit size={21} aria-hidden="true" />
-              <div><p className="font-bold">Use AI Well</p><p>Know what it can and cannot do.</p></div>
-            </div>
-            <div className="intro-principle intro-principle-human">
-              <Lightbulb size={21} aria-hidden="true" />
-              <div><p className="font-bold">Keep Judgment</p><p>Pause, question, and verify.</p></div>
-            </div>
-            <div className="intro-principle intro-principle-success">
-              <CheckCircle2 size={21} aria-hidden="true" />
-              <div><p className="font-bold">Build Habits</p><p>Practice through real choices.</p></div>
-            </div>
+        <section className="landing-start" aria-labelledby="start-heading">
+          <div className="landing-container">
+            <h2 id="start-heading">Find your learning path</h2>
+            <button type="button" className="landing-button landing-primary" onClick={goToHome}>
+              <Play size={19} fill="currentColor" aria-hidden="true" /> Explore Learning Paths
+            </button>
+            <ul className="landing-audiences">
+              {audiences.map(({ icon: Icon, name, planned }) => (
+                <li key={name}>
+                  <Icon size={27} aria-hidden="true" />
+                  <span>{name}{planned && <small>Planned</small>}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </aside>
+        </section>
       </main>
+
+      <footer className="landing-footer">
+        <div className="landing-container landing-footer-row">
+          <button type="button" onClick={goToTeam}><UsersRound size={17} aria-hidden="true" /> Meet the Team</button>
+          <button type="button" onClick={goToSettings}><Settings size={17} aria-hidden="true" /> Settings &amp; About</button>
+        </div>
+      </footer>
     </div>
   );
 }
